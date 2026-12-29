@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>Miu ribbelt</title>
+<meta name="claude:search" content="Spielbares Konzept eines ruhigen Farbrätsels: Ein gestricktes Bild wird Masche für Masche aufgeribbelt und auf farbige Garnrollen gewickelt. Man tippt Rollen an und muss die wenigen Plätze klug nutzen. Zwölf Bilder, Katze Miu, Album, Rückgängig. Pixel-Puzzle, color sort, yarn unravel puzzle.">
+<script>["gesturestart","gesturechange"].forEach(e=>document.addEventListener(e,v=>v.preventDefault(),{passive:false}))</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{--bg:#17494d;--cream:#fff3dc;--ink:#17323a;--hot:#ff7d5c}
+*{box-sizing:border-box;min-width:0}html{touch-action:pan-x pan-y}
+body{color-scheme:light;margin:0;min-height:100vh;background:var(--bg) repeating-linear-gradient(45deg,#ffffff08 0 7px,#0000 7px 14px);color:var(--cream);font:600 16px/1.3 "Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+main{position:relative;max-width:520px;margin:auto;padding:58px 14px 20px;min-height:100vh;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#ad{position:fixed;inset:0 0 auto;z-index:9;height:54px;background:#0e3135;display:grid;place-items:center}
+#ad span{width:320px;max-width:96%;height:46px;display:grid;place-items:center;border-radius:10px;background:#ffffff1c;font-size:14px}
+</style></head><body><div id="ad"><span>Platz für das Werbebanner</span></div><main>
+<style>
+header{display:flex;align-items:center;gap:8px;margin-top:6px}header button{height:44px;min-width:44px;padding:0 13px;border-radius:15px;background:#ffffff1f;font-weight:800;display:grid;place-items:center}
+header button:disabled{opacity:.35}header #album{margin-right:auto;background:var(--cream);color:var(--ink)}
+#stage{position:relative;margin:0 auto;border-radius:20px;background:var(--cream);padding:11px;box-shadow:0 8px 0 #cfa56e,0 18px 26px #0006}
+#stage::after{content:"";position:absolute;inset:4px;border:2.5px dashed var(--hot);border-radius:16px;pointer-events:none}
+#pic{display:block;border-radius:9px}
+#miu{position:absolute;z-index:0;left:50%;top:-50px;width:70px;height:70px;margin-left:-35px;background:url(tiere.webp) 0 100%/400% 200%;animation:nick 3.4s ease-in-out infinite}
+#stage{z-index:1}#hint{min-height:24px;margin:13px 0 4px;font-size:15px;text-align:center;display:grid;place-items:center;line-height:1.2}
+@keyframes nick{50%{transform:translateY(4px) rotate(-3deg)}}.win #miu{animation:hop .45s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-13px)}}
+#wrap{position:relative;margin-top:21px}
+</style>
+<header><button id="album"></button><button id="fast" aria-label="Tempo">1×</button><button id="undo" aria-label="Zurück">↶</button><button id="neu" aria-label="Neu starten">⟳</button></header>
+<div id="wrap"><i id="miu"></i><div id="stage"><canvas id="pic"></canvas></div></div>
+<style>
+#slots{display:flex;justify-content:center;gap:8px;margin-top:2px}#slots>div{width:62px;height:66px;border-radius:16px;background:#0d3338;box-shadow:inset 0 4px 0 #0008,0 2px 0 #ffffff1c;display:grid;place-items:center}
+#slots>.extra{box-shadow:inset 0 0 0 2px var(--hot)}
+#cols{position:relative;display:flex;justify-content:center;gap:12px;margin-top:12px;height:180px;overflow:hidden;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+#cols>div{width:64px}#cols svg.tie{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sp{position:relative;display:block;width:62px;height:64px;padding:0;margin-bottom:6px}.sp svg{display:block;width:100%;height:100%;overflow:visible}
+#cols .sp:not(:first-child){opacity:.62;transform:scale(.9)}#cols .sp:first-child svg{filter:drop-shadow(0 4px 0 #0005)}
+.pick #cols .sp{opacity:1!important;animation:nick .7s ease-in-out infinite}
+.sp b{position:absolute;inset:0;display:grid;place-items:center;font:800 21px/1 "Baloo 2","Trebuchet MS",sans-serif;color:#fff;-webkit-text-stroke:4px #17323a;paint-order:stroke fill;padding-top:3px}
+.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.go{animation:go .35s ease-out}@keyframes go{0%{transform:translateY(46px) scale(.8)}70%{transform:translateY(-6px)}}
+.done{animation:done .4s ease-in forwards}@keyframes done{40%{transform:scale(1.22)}100%{transform:translateY(-34px) scale(.1);opacity:0}}
+#help{display:flex;justify-content:center;gap:12px;margin-top:auto;padding-top:8px}#help button{min-height:48px;border-radius:17px;background:var(--hot);color:#3a1208;font-weight:800;padding:0 17px;box-shadow:0 4px 0 #b4452a}#help button:disabled{opacity:.35;box-shadow:none}#help .on{background:var(--cream)}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+</style>
+<p id="hint" role="status"></p><div id="slots"></div><div id="cols"></div>
+<div id="help"><button id="mehr">Extra-Platz</button><button id="pfote">Pfote</button></div><canvas id="fx"></canvas>
+</main>
+<style>
+dialog{border:0;border-radius:26px;background:var(--cream);color:var(--ink);padding:20px;width:min(92vw,440px);max-height:82vh;overflow:auto;box-shadow:0 20px 60px #000a}dialog::backdrop{background:#0a2a2dcc}
+dialog h2{margin:0 0 8px;font-size:27px;line-height:1.05;font-weight:800}dialog p{margin:0 0 12px}
+dialog button.big{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:17px;background:var(--hot);color:#3a1208;font-weight:800;font-size:18px}dialog button.soft{background:#ecd9b4}
+#shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#shelf button{border-radius:15px;background:#fff;padding:7px;box-shadow:0 3px 0 #dcbf8c;font-weight:800}#shelf canvas{display:block;width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;border-radius:8px}#shelf .on{box-shadow:0 0 0 3px var(--hot)}
+</style>
+<dialog id="dalb"><h2>Mius Strickalbum</h2><p>Jedes aufgeribbelte Bild strickt Miu neu und hängt es hier auf.</p><div id="shelf"></div><button class="big soft" data-x>Zurück</button></dialog>
+<dialog id="dend"><h2>Alle Plätze belegt!</h2><p>Keine Rolle kommt weiter. Nimm einen Zug zurück oder fang neu an.</p><button class="big" id="eundo">Zug zurücknehmen</button><button class="big" id="emehr">Extra-Platz benutzen</button><button class="big soft" id="eneu">Neu starten</button></dialog>
+<dialog id="dwin"><h2 id="wt"></h2><p>Das Bild hängt jetzt in deinem Album.</p><button class="big" id="wnext">Nächstes Bild</button><button class="big soft" id="walb">Album ansehen</button></dialog>
+<script>{
+const DATA={"pal":{"w":"#fff6e6","c":"#f2cc8c","y":"#ffc933","o":"#f5892e","r":"#df3f3b","p":"#f58fb4","l":"#9562d6","b":"#3573d9","s":"#8fd0ee","g":"#57b85c","d":"#1f7350","n":"#96582e","a":"#8d9bb0","k":"#34364d"},"b":[{"n":"Erdbeere","w":15,"h":15,"g":"ssssssssssssssssssssssgsssssssssssssgggsssssssssssgggggssssssssrgggggggrsssssrrrrrrrrrrrssssrrrrryrrrrrssssrrryrrryrrrssssrrrrryrrrrrsssssryrrrrryrssssssrrryrrrrrsssssssrrrryrrsssssssssrrrrrssssssssssssrssssssssssssssssssssss","s":[[["r",25],["r",13],["s",19]],[["s",17],["s",17],["r",19],["r",12],["s",15]],[["y",8],["g",16],["s",24],["s",20],["s",20]]],"p":[]},{"n":"Fisch","w":18,"h":13,"g":"sssssssssssssssssssssssssssssssssssssswwssssssssswwsssswwwsssssssswwwssssssoooooooosssssssssowooooooooossrrssooooooooooooorrrssscccccccccccssrrsbbbbccccccbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","s":[[["s",15],["b",22],["r",7],["w",1],["b",26]],[["o",19],["s",19],["o",12],["b",17]],[["s",13],["w",10],["c",17],["s",21],["b",19],["s",16]]],"p":[]},{"n":"Miu","w":18,"h":18,"g":"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyaayyyyyyyyaayyyyyyppayyyyyyappyyyyyyapaaakkaaapayyyyyyaaakakkakaaayyyyyyaaaaaaaaaaaayyyyyaaaaaaaaaaaaaayyyyaagkgaaaagkgaayyyyaagkgaaaagkgaayyyyaagkgaaaagkgaayyyyaaaaaappaaaaaayyyyaaaaaakkaaaaayyyyyyaaaakkkkaaaayyyyyyyaaaaaaaaaayyyyyyyyyaaaaaaaayyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy","s":[[["a",12],["p",2],["g",6],["y",20],["a",22],["k",4]],[["y",15],["a",16],["a",25],["p",6],["y",24],["g",6],["y",16],["a",13]],[["a",15],["y",19],["y",18],["k",14],["y",26],["a",18],["y",27]]],"p":[]},{"n":"Geschenk","w":18,"h":18,"g":"ppppppppppppppppppppppppppppppppppppppllllllyyllllllppppllllllyyllllllppppllllllyyllllllppppllllllyyllllllpppplllrllyyllrlllppppllrrrryylrrrllppppyyyrrrrrrrryyyppppyyyyyyrryyyyyyppppllllllrrllllllpppplllllryyrlllllpppplllllryyrlllllppppllllllyyllllllppppllllllyyllllllppppllllllyyllllllpppppppppppppppppppppppppppppppppppppp","s":[[["l",22],["l",17],["r",9],["r",2],["p",24]],[["p",13],["l",26],["r",14],["l",16]],[["l",12],["p",12],["p",16],["p",18]],[["l",20],["p",26],["l",18],["p",19],["y",20],["y",20]]],"p":[]},{"n":"Eis","w":21,"h":19,"g":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbwwwbbbbbbbbbbbppppbbwwwwwbbssssbbbppppppbwwwwwbssssssbbppppppbwwwwwbssssssbbppppppbwwwwwbssssssbbooooooooooooooooooobbbbbbbbbooooobbbbbbbbbbbbbbbbooooobbbbbbbbbbbbbbbboooobbbbbbbbbbbbbbbbbbooobbbbbbbbbbbbbbbbbbooobbbbbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbbbbbbobbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","s":[[["o",8],["p",8],["b",33],["b",33],["b",32]],[["w",23],["o",17],["b",27],["b",33],["b",15]],[["o",16],["b",14],["p",14],["b",15]],[["s",22],["b",28],["b",34],["b",27]]],"p":[]},{"n":"Schildkröte","w":24,"h":20,"g":"sssssssssssssssssssssssssssssssssssssssssssssssssswwssssssssswwsssssssssswwwssggdggswwwsssssssswssssggggdgggsssssssssssssssdggggggggdsssssssswwwsssggdgggggdggssssssssssssggggggggggggysssssssssssggggggggggggysssssssssssgggdgggggdggyssssssssssggdggggggggddyssssyyssssgggggggdgggggysssyyyyyssgggggggdgggggyyyyyyyyysbccccccccccccccyyyyyyyybbcccccccccccccccyyyyyybbbbbyyybbbbbyyybbbbbbybbbbbbyyybbbbbyyybbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","s":[[["w",5],["g",14],["b",19],["g",21],["y",11],["w",5],["s",32]],[["b",14],["b",18],["d",6],["d",6],["d",1],["s",26]],[["y",23],["s",16],["y",14],["g",26],["s",15],["s",31]],[["w",4],["c",29],["b",24],["s",29],["b",37],["g",26],["g",9],["s",19]]],"p":[[[2,1],[3,1]],[[0,3],[1,2]]]},{"n":"Torte","w":22,"h":22,"g":"pccccccccccccccccccccccccccpccccccccccccccccccccccccccpccccccccccccccccrrcccrrcccrrcccccccccrrrrcrrrrcrrrrccpcccccrrrrccrrccrrrcccccccppprrpppppppprpppcccccppppppppppppppppppccccppppppppppppppppppccccppppppppppppppppppccccppppppppppppppppppccccwwwwwwwppwwwwwwwwcccccwwwwwwwwwwwwwwwwwcccccrrrrrrrrrrrrrrrrrcccccrrrrrrrrrrrrrrrrrcccccwwwwwwwwwwwwwwwwwpccccwwwwwwwwwwwwwwwwwccccpwwwwwwwwwwwwwwwwwccccccwwwwwwwwwwwwwwwwcccccssssssssssssssssssccccccccccccccccccpccccccccccccccccccccccccccp","s":[[["r",26],["c",25],["c",24],["p",17],["c",15],["c",22],["c",21]],[["c",17],["w",29],["w",7],["c",21],["p",17],["c",20]],[["p",6],["w",25],["r",8],["r",30],["p",29],["c",20]],[["w",24],["w",14],["s",18],["c",22],["p",27]]],"p":[[[2,3],[1,4]]]},{"n":"Krake","w":25,"h":21,"g":"ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssslllllsssssssssssssssssssllsllllsssswssssssswssssslllllllsssssssssssssssssslwklkwlsssssssssssssssssslwklkwlsssssssssssssssssslllllllssssswsssssssswssslllllllssssssssssssssssssllkkkllsssssssssssssssssslllllllsssssssssssssssssslllllllsssssssssbbllllbbbblllllbbblllllbbbllllslllllllllllllsllllbbllbblllllllblllllllbbllbbbbbbbbllllbbbllllbbbbbbbbbbbbbbbllbbbbbllbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","s":[[["l",16],["l",33],["k",2],["l",14],["b",31],["s",28]],[["k",5],["l",33],["b",17],["s",27],["b",18],["s",26]],[["b",18],["l",25],["s",22],["b",20],["s",27],["s",27],["s",34]],[["b",29],["w",6],["w",2],["s",7],["s",29],["s",29]]],"p":[[[1,1],[0,0]],[[3,2],[2,2]],[[1,4],[0,4]]]},{"n":"Fuchs","w":23,"h":23,"g":"gggggggggggggggggggggggggggggggggggggggggggggggggoogggggggggggggooggggggooogggggggggggoooggggggooooogoooooooookgggggggokooooooooooookkgggggggooccoooooooooooogggggggoocooooooooooooooggggggooooccoooooooooooggggggoooocoooooooooooogggggoooooooooooooooooooggggwwookwoooooookwoowwgggggwwwkkoooooookkwwwggggggcwwwwooooooowwwwwgggggggcwwwwooooowwwwwggggdddddcwwwwooowwwwwdddddddddddcwwwwowwwwwdddddddddddddccwwkwwwwdddddddddddddddcckkkwwdddddddddddddddddckkkwdddddddddddddddddddccwdddddddddddddddddddddcdddddddddddddddddddddddddddddddddd","s":[[["g",15],["o",28],["d",28],["d",21],["o",32],["g",27]],[["d",31],["k",3],["k",14],["c",5],["c",4],["w",22]],[["o",30],["g",30],["d",14],["o",28],["c",9],["o",13]],[["o",20],["g",29],["g",21],["d",32],["w",19],["w",17],["g",28],["d",9]]],"p":[[[2,1],[3,1]],[[2,4],[1,4]]]},{"n":"Schloss","w":27,"h":23,"g":"sssssssssssssssssssssssssssssssssssssssssssssssssssssssswwssssssssswwssssssssswwsswwwsssssssswwwsssssssswwwsssssrrsssssssssssssssrrssssssssrrsswwwssssssssssrrwssssssrrrrsssssssssssssrrrrsssssrrrrrrsssssssssssrrrrrrssssrrrrrrsssssssssssrrrrrrssssccccccsssssssssssccccccssssccccccsssssssssssccccccssssccnnccsssssssssssccnnccssssccnnccyysyysyysyyccnnccssssccccccyyyyyyyyyyyccccccssssccccccyyyyyyyyyyyccccccssggccccccyyyynnnyyyyccccccggggccccccyyynnnnnyyyccccccggggccccccyyynnnnnyyyccccccggggccccccyyynnnnnyyyccccccgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg","s":[[["r",32],["s",31],["n",18],["g",22],["g",22],["s",19],["g",17]],[["n",8],["s",26],["s",28],["r",8],["y",8],["s",24],["s",26],["g",16]],[["s",23],["c",33],["c",25],["g",27],["s",20],["s",15],["c",15]],[["s",32],["y",28],["g",20],["c",24],["c",15],["w",19],["y",20]]],"p":[[[1,1],[2,0]],[[3,2],[2,2]],[[1,3],[0,3]],[[1,5],[0,4]]]},{"n":"Schatz","w":25,"h":25,"g":"sssssssssssssssssssssssssssssssssssssssssssssssssssswwsynnnnnnnnnnnnsysssswswwwyyynnooooooonnyyysswwsssnnyynnnnnnnnnnnyynnssssssnnyynnnnnnnnnnnyynnwwsssnnnyynnnnnnnnnnnyynnnssssnnnyynnnnnnnnnnnyynnnssssnnnyynnnnnnnnnnnyynnnssssnnnyyyyncccnyynnyynnnssssnnnyyyyncccnyyyyyynnnssssnnyyyyynccccyyyyyyynnssssyyyyyyyycccccyyyyyyyyssssyyyyyyyycccccyyyyyyyyssssnnnyynnncccccnnnyynnnssssnnnyynnncccccnnnyynnnssccnnnyynnnncccnnnnyynnnccccnnnyynnnnnnnnnnnyynnnccccnnnyynnnnnnnnnnnyynnnccccnnnyynnnnnnnnnnnyynnnccccnnnyynnnnnnnnnnnyynnnccccnnnyynnnnnnnnnnnyynnncccccnnynnnnnnnnnnnnnynnccccccccccccccccccccccccccccccccccccccccccccccccccccc","s":[[["w",4],["o",7],["n",31],["s",29],["n",16],["n",31],["y",7]],[["n",27],["y",27],["y",20],["s",29],["n",22],["c",15],["n",29],["c",10]],[["n",28],["y",16],["c",14],["n",26],["c",28],["y",31],["n",17]],[["w",6],["s",31],["c",20],["s",22],["n",19],["y",23],["c",26],["n",14]]],"p":[[[0,0],[1,0]],[[0,3],[1,3]],[[2,6],[3,7]]]},{"n":"Flugzeug","w":28,"h":28,"g":"sssssssssssssssssssssssssssssssssssssssssssssssssssssssssswwsssssssswwwwsssssssswwssswwwssssssswwwwwwsssssswwwssssssssssssswwwwwwssssssssssssssssssswwwwbbbbwsssswwwssssssssssssssswbbbbwsssssssssssssssssssssswwwwwwssssssssssssssssssssswwwwwwwssssssssssssssssssssswwwwwwwsssssssssssssssssssssswwwwwwsssssssssssssssssssrrrwwwwwwrrrssssssssssssrrrrrrrwwbwwwrrrrrrrssssssrrrrrrrrrwwwwwwrrrrrrrrrssssrrrrrrrrrwwwwwwrrrrrrrrrssssrrrrrrrrrwwbbwwrrrrrrrrrsssssrrrrrrrrwwwwwwrrrrrrrrsssssssssssssswwwwwwsssssssssssssssssssssswwbbwwsssssssssssssssssssssswwwwwwsssssssssssssssssssssswwwwwwsssssssssssssssssssssswwwwwwsssssssssssssssssssssswwwwwwsssssssssssssssssssssswwwwwwsssssssssssssssssssssrrwwwwrrssssssssssssssssssssrrrwwrrrssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss","s":[[["b",4],["s",27],["w",5],["r",32],["w",5],["s",28],["s",31],["s",29],["s",20],["s",19],["w",3]],[["w",31],["s",16],["w",29],["r",30],["r",8],["s",32],["s",34],["s",26],["s",14]],[["w",28],["s",32],["b",9],["w",5],["s",22],["s",34],["s",22],["s",16],["s",27]],[["w",15],["r",10],["w",20],["s",28],["r",20],["s",16],["s",26],["s",19],["s",12]]],"p":[[[2,0],[1,1]],[[2,2],[1,3]],[[1,6],[2,6]]]}]},PAL=DATA.pal,PLATZ=4,$=i=>document.getElementById(i);
+const mix=(h,t,a)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-a)+t*a).toString(16).padStart(2,'0')).join('');
+let save={k:0,done:[],fast:1};try{save={...save,...JSON.parse(localStorage.getItem('miu-ribbelt'))}}catch{}
+const store=()=>{try{localStorage.setItem('miu-ribbelt',JSON.stringify(save))}catch{}};
+let B,W,H,G,leer,offen,cols,slots,max,hist,won,over,pick,used,cell,dpr,sprites,pops=[],knit=0,ids=0,taps;
+const pic=$('pic'),fx=$('fx'),pc=pic.getContext('2d'),fc=fx.getContext('2d');
+
+// Garnrolle: je mehr aufgewickelt ist (f von 0 bis 1), desto dicker
+function spool(c,f){const h=PAL[c],d=mix(h,0,.28),l=mix(h,255,.35),w=17+f*11;
+  return`<svg viewBox="0 0 64 66" aria-hidden="true"><rect x="7" y="52" width="50" height="11" rx="5.5" fill="#b9793f"/><rect x="7" y="52" width="50" height="5" rx="2.5" fill="#dca564"/><rect x="${32-w}" y="12" width="${2*w}" height="43" rx="${7+f*6}" fill="${h}"/>${[17,24,31,38,45].map(y=>`<path d="M${33-w} ${y+4}Q32 ${y+8} ${31+w} ${y}" fill="none" stroke="${d}" stroke-width="2.2"/><path d="M${34-w} ${y+1}Q32 ${y+5} ${30+w} ${y-3}" fill="none" stroke="${l}" stroke-width="1.6" opacity=".8"/>`).join('')}<rect x="7" y="4" width="50" height="11" rx="5.5" fill="#dca564"/><rect x="11" y="6" width="42" height="3.5" rx="1.7" fill="#f3cd94"/></svg>`}
+const NAME={w:'weiß',c:'creme',y:'gelb',o:'orange',r:'rot',p:'rosa',l:'lila',b:'blau',s:'hellblau',g:'grün',d:'dunkelgrün',n:'braun',a:'grau',k:'dunkel'};
+
+// ---------- Spielregeln ----------
+const nb=i=>[i%W?i-1:-1,i%W<W-1?i+1:-1,i-W,i+W].filter(a=>a>=0&&a<W*H);
+function weg(i){leer[i]=1;offen.delete(i);for(const a of nb(i))if(!leer[a])offen.add(a)}
+function find(s){let best=-1,bd=1e9;const l=s.last??((H-1)*W+(W>>1));for(const i of offen)if(G[i]===s.c){const d=Math.hypot(i%W-l%W,(i/W|0)-(l/W|0))+(s.last==null?-(i/W|0)*.01:0);if(d<bd){bd=d;best=i}}return best}
+const older=s=>slots.some(o=>o&&o!==s&&o.c===s.c&&o.n&&o.id<s.id);
+const free=()=>Array.from({length:max},(_,i)=>i).filter(i=>!slots[i]);
+const partner=it=>it.pair==null?null:cols.flat().find(o=>o!==it&&o.pair===it.pair);
+const need=it=>partner(it)?2:1;
+const top_=it=>cols.some(c=>c[0]===it);
+const can=it=>need(it)<=free().length&&(!partner(it)||top_(partner(it)));
+const snap=()=>JSON.stringify({leer:[...leer],cols,slots,max,used});
+function take(it){
+  if(won)return;const p=partner(it),auto=pick;if(!auto&&!top_(it))return shake(it);
+  if(need(it)>free().length){shake(it);return say(need(it)>1?'Diese beiden brauchen zwei freie Plätze.':'Gerade ist kein Platz frei.')}
+  if(!auto&&p&&!top_(p)){shake(it);return say('Die verbundene Rolle muss auch ganz oben sein.')}
+  hist.push(snap());taps++;if(auto){pick=false;used.pfote=true}
+  for(const o of p?[it,p]:[it]){cols=cols.map(c=>c.filter(q=>q!==o));const i=free()[0];slots[i]={c:o.c,n:o.n,m:o.n,id:++ids,neu:true}}
+  over=false;say('');draw()}
+function step(){            // ein Takt: jede Rolle zieht höchstens eine Masche
+  let any=false;
+  slots.forEach((s,k)=>{if(!s||!s.n||older(s))return s&&(s.go=0);const i=find(s);if(i<0){s.go=0;return}
+    any=true;s.go=1;s.last=i;s.n--;weg(i);pops.push({i,t:performance.now(),c:s.c});
+    const el=$('slots').children[k];el.querySelector('b').textContent=s.n||'';if(s.n%3===0||!s.n)el.querySelector('svg').outerHTML=spool(s.c,1-s.n/s.m);
+    if(!s.n){el.firstChild.className='sp done';const me=s;setTimeout(()=>{if(slots[k]===me){slots[k]=null;draw();check()}},380/save.fast)}});
+  if(any)paint();return any}
+function check(){
+  if(won||slots.some(s=>s&&(!s.n||!older(s)&&find(s)>=0)))return;
+  if(leer.every(Boolean))return win();
+  if(cols.flat().length&&!cols.some(c=>c[0]&&can(c[0]))&&!over){over=true;$('emehr').hidden=used.mehr;$('dend').showModal()}}
+function win(){
+  won=true;$('dend').close?.();if(!save.done.includes(save.k))save.done.push(save.k);store();document.body.classList.add('win');say('Geschafft! Miu strickt das Bild neu …');knit=performance.now();
+  setTimeout(()=>{$('wt').textContent=save.done.length===DATA.b.length?'Album komplett!':B.n+' ist fertig!';if(won&&!$('dalb').open)$('dwin').showModal()},2600)}
+
+// ---------- Anzeige ----------
+const say=t=>$('hint').textContent=t;
+const shake=it=>{const e=document.querySelector(`[data-i="${it.i}"]`);if(e){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}};
+function draw(){
+  $('slots').innerHTML=Array.from({length:max},(_,i)=>{const s=slots[i];return`<div class="${i>=PLATZ?'extra':''}">${s?`<span class="sp ${s.neu?'go':s.n?'':'done'}" role="img" aria-label="${NAME[s.c]} ${s.n}">${spool(s.c,1-s.n/s.m)}<b>${s.n||''}</b></span>`:''}</div>`}).join('');slots.forEach(s=>s&&(s.neu=false));
+  $('cols').innerHTML=cols.map(c=>`<div>${c.slice(0,4).map(o=>`<button class="sp" data-i="${o.i}" aria-label="Rolle ${NAME[o.c]} ${o.n}">${spool(o.c,0)}<b>${o.n}</b></button>`).join('')}</div>`).join('');
+  // verbundene Rollen mit einer Schleife
+  const R=$('cols').getBoundingClientRect(),P={};for(const o of cols.flatMap(c=>c.slice(0,4)))if(o.pair!=null)(P[o.pair]=P[o.pair]||[]).push(o);
+  $('cols').insertAdjacentHTML('beforeend','<svg class="tie">'+Object.values(P).filter(p=>p.length===2).map(p=>{const [a,b]=p.map(o=>{const r=document.querySelector(`[data-i="${o.i}"]`).getBoundingClientRect();return[r.left+r.width/2-R.left,r.top+r.height/2-R.top]}),l=a[0]<b[0]?1:-1;
+    return`<path d="M${a[0]+l*20} ${a[1]}Q${(a[0]+b[0])/2} ${(a[1]+b[1])/2+12} ${b[0]-l*20} ${b[1]}" fill="none" stroke="#17323a" stroke-width="10" stroke-linecap="round"/><path d="M${a[0]+l*20} ${a[1]}Q${(a[0]+b[0])/2} ${(a[1]+b[1])/2+12} ${b[0]-l*20} ${b[1]}" fill="none" stroke="#fff3dc" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="9 7"/>`}).join('')+'</svg>');
+  document.querySelectorAll('#cols [data-i]').forEach(e=>e.onclick=()=>take(cols.flat().find(o=>o.i==e.dataset.i)));
+  $('undo').disabled=!hist.length||won;$('mehr').disabled=used.mehr||won;$('pfote').disabled=used.pfote||won;$('pfote').className=pick?'on':'';document.body.classList.toggle('pick',!!pick);
+  $('album').textContent=`${save.k+1} ${B.n}`;$('fast').textContent=save.fast+'×'}
+function stitch(c){const k=document.createElement('canvas'),z=k.width=k.height=Math.ceil(cell*dpr),g=k.getContext('2d'),h=PAL[c];g.fillStyle=mix(h,0,.24);g.fillRect(0,0,z,z);g.lineCap='round';
+  for(const [col,w,dy] of [[h,.4,0],[mix(h,255,.3),.13,-.09]])for(const s of [-1,1]){g.strokeStyle=col;g.lineWidth=z*w;g.beginPath();g.moveTo(z*(.5+s*.29),z*(.2+dy));g.lineTo(z*(.5+s*.15),z*(.78+dy));g.stroke()}return k}
+function size(){
+  dpr=Math.min(3,devicePixelRatio||1);const w=Math.min(document.querySelector('main').clientWidth-28-22,440),h=Math.max(210,innerHeight-534);
+  cell=Math.min(w/W,h/H,24);cell=Math.floor(cell*dpr)/dpr;pic.width=Math.round(W*cell*dpr);pic.height=Math.round(H*cell*dpr);pic.style.width=W*cell+'px';pic.style.height=H*cell+'px';$('stage').style.width=W*cell+22+'px';
+  sprites={};for(const c of new Set(G))sprites[c]=stitch(c);const m=document.querySelector('main');fx.width=m.clientWidth*dpr;fx.height=m.clientHeight*dpr;paint()}
+function paint(rows){
+  const z=cell*dpr;pc.fillStyle='#e9d5ad';pc.fillRect(0,0,pic.width,pic.height);pc.fillStyle='#d9bf8e';
+  for(let i=0;i<W*H;i++){const x=i%W*z,y=(i/W|0)*z;if(rows!=null?i<rows:!leer[i])pc.drawImage(sprites[G[i]],x,y,z+.5,z+.5);else{pc.beginPath();pc.arc(x+z/2,y+z/2,z*.09,0,7);pc.fill()}}}
+let lastT=0;
+function frame(t){
+  requestAnimationFrame(frame);
+  if(t-lastT>52/save.fast){lastT=t;const moved=step();if(!moved)check()}
+  fc.setTransform(dpr,0,0,dpr,0,0);fc.clearRect(0,0,fx.width,fx.height);
+  const m=document.querySelector('main').getBoundingClientRect(),q=pic.getBoundingClientRect(),X=i=>q.left-m.left+(i%W+.5)*cell,Y=i=>q.top-m.top+((i/W|0)+.5)*cell;
+  pops=pops.filter(p=>t-p.t<220);for(const p of pops){const a=(t-p.t)/220;fc.globalAlpha=1-a;fc.fillStyle=PAL[p.c];fc.beginPath();fc.arc(X(p.i),Y(p.i),cell*(.5+a*.5),0,7);fc.fill()}fc.globalAlpha=1;
+  slots.forEach((s,k)=>{if(!s||!s.go||s.last==null)return;const e=$('slots').children[k];if(!e)return;const r=e.getBoundingClientRect(),x=r.left-m.left+r.width/2,y=r.top-m.top+16,a=X(s.last),b=Y(s.last),w=Math.sin(t/70+k*2)*16;
+    for(const [c,l] of [[mix(PAL[s.c],0,.35),5],[PAL[s.c],3]]){fc.strokeStyle=c;fc.lineWidth=l;fc.lineCap='round';fc.beginPath();fc.moveTo(a,b);fc.bezierCurveTo(a+w,b+(y-b)*.4,x-w,y-(y-b)*.3,x,y);fc.stroke()}});
+  if(won&&knit){const a=Math.min(1,(t-knit)/1900);paint(Math.floor(a*W*H));if(a===1)knit=0}}
+function start(k,z){
+  save.k=k;store();B=DATA.b[k];W=B.w;H=B.h;G=[...B.g];won=over=pick=false;knit=0;pops=[];taps=0;hist=[];used={};max=PLATZ;slots=[];leer=Array(W*H).fill(0);document.body.classList.remove('win');
+  offen=new Set(G.map((_,i)=>i).filter(i=>i%W===0||i%W===W-1||i<W||i>=W*(H-1)));
+  let n=0;cols=B.s.map(c=>c.map(([c,m])=>({c,n:m,i:n++})));B.p.forEach(([a,b],i)=>{cols[a[0]][a[1]].pair=i;cols[b[0]][b[1]].pair=i});
+  say(k===0?'Tippe eine Rolle an und schau, was passiert!':k===2?'Volle Rollen verschwinden. Es gibt nur 4 Plätze!':k===5?'Neu: Verbundene Rollen kommen immer zu zweit.':'');size();draw()}
+function undo(){if(!hist.length||won)return;const s=JSON.parse(hist.pop());leer=s.leer;cols=s.cols;slots=s.slots;slots.forEach((o,i)=>{if(o&&!o.n)slots[i]=null});max=s.max;used=s.used;over=pick=false;
+  offen=new Set(G.map((_,i)=>i).filter(i=>!leer[i]&&(i%W===0||i%W===W-1||i<W||i>=W*(H-1)||nb(i).some(a=>leer[a]))));say('');paint();draw()}
+function album(){
+  $('shelf').innerHTML=DATA.b.map((b,i)=>`<button class="${i===save.k?'on':''}" aria-label="Bild ${i+1}"><canvas width="${b.w}" height="${b.h}"></canvas>${save.done.includes(i)?b.n:i+1}</button>`).join('');
+  [...$('shelf').children].forEach((e,i)=>{const b=DATA.b[i],g=e.firstChild.getContext('2d'),d=save.done.includes(i);[...b.g].forEach((c,j)=>{g.fillStyle=d?PAL[c]:c===b.g[0]?'#efe0c0':'#d9c39a';g.fillRect(j%b.w,j/b.w|0,1,1)});e.onclick=()=>{$('dalb').close();start(i)}});$('dalb').showModal()}
+const extra=()=>{if(used.mehr||won)return;hist.push(snap());used.mehr=true;max++;over=false;draw()};
+$('album').onclick=album;$('undo').onclick=undo;$('neu').onclick=()=>start(save.k);$('fast').onclick=()=>{save.fast=save.fast%3+1;store();draw()};
+$('mehr').onclick=extra;$('pfote').onclick=()=>{pick=!pick;say(pick?'Tippe jetzt eine beliebige Rolle an.':'');draw()};
+$('eundo').onclick=()=>{$('dend').close();undo()};$('emehr').onclick=()=>{$('dend').close();extra()};$('eneu').onclick=()=>{$('dend').close();start(save.k)};
+$('wnext').onclick=()=>{$('dwin').close();const n=DATA.b.findIndex((_,i)=>i>save.k&&!save.done.includes(i));start(n<0?(save.k+1)%DATA.b.length:n)};$('walb').onclick=()=>{$('dwin').close();album()};
+document.querySelector('[data-x]').onclick=()=>$('dalb').close();$('dend').oncancel=e=>e.preventDefault();$('dwin').oncancel=e=>e.preventDefault();
+addEventListener('resize',()=>{size();draw()});start(DATA.b[save.k]?save.k:0);document.fonts?.ready.then(()=>{size();draw()});requestAnimationFrame(frame);
+}</script></body></html>
