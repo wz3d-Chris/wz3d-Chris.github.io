@@ -27,7 +27,7 @@ header button:disabled{opacity:.35}header #album{margin-right:auto;background:va
 @keyframes nick{50%{transform:translateY(4px) rotate(-3deg)}}.win #miu{animation:hop .45s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-13px)}}
 #wrap{position:relative;margin-top:21px}
 </style>
-<header><button id="album"></button><button id="fast" aria-label="Tempo">1×</button><button id="undo" aria-label="Zurück"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4L4 9L9 14M4 9H14A5.5 5.5 0 0 1 14 20H9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="neu" aria-label="Neu starten"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9A8 8 0 1 1 4 13M4 4V9.5H9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
+<header><button id="album"></button><button id="fast" aria-label="Tempo">1×</button><button id="undo" aria-label="Zug zurück, kostet ein Video"><i class="vid"></i><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4L4 9L9 14M4 9H14A5.5 5.5 0 0 1 14 20H9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="neu" aria-label="Neu starten"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9A8 8 0 1 1 4 13M4 4V9.5H9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
 <div id="wrap"><i id="miu"></i><div id="stage"><canvas id="pic"></canvas></div></div>
 <style>
 #slots{display:flex;justify-content:center;gap:8px;margin-top:2px}#slots>div{width:62px;height:66px;border-radius:16px;background:#0d3338;box-shadow:inset 0 4px 0 #0008,0 2px 0 #ffffff1c;display:grid;place-items:center}
@@ -41,7 +41,7 @@ header button:disabled{opacity:.35}header #album{margin-right:auto;background:va
 .shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .go{animation:go .35s ease-out}@keyframes go{0%{transform:translateY(46px) scale(.8)}70%{transform:translateY(-6px)}}
 .done{animation:done .4s ease-in forwards}@keyframes done{40%{transform:scale(1.22)}100%{transform:translateY(-34px) scale(.1);opacity:0}}
-#help{display:flex;justify-content:center;gap:12px;margin-top:auto;padding-top:8px}#help button{display:flex;align-items:center;gap:7px;min-height:48px;border-radius:17px;background:var(--hot);color:#3a1208;font-weight:800;padding:0 17px;box-shadow:0 4px 0 #b4452a}#help button:disabled{opacity:.35;box-shadow:none}#help .on{background:var(--cream)}#help .gut svg{display:none}
+#help{display:flex;justify-content:center;gap:12px;margin-top:auto;padding-top:8px}#help button{display:flex;align-items:center;gap:7px;min-height:48px;border-radius:17px;background:var(--hot);color:#3a1208;font-weight:800;padding:0 17px;box-shadow:0 4px 0 #b4452a}#help button:disabled{opacity:.35;box-shadow:none}#undo{display:none!important}/* erstmal entfernt, Lea entscheidet */.vid{position:absolute;right:-3px;top:-3px;width:20px;height:15px;border-radius:5px;background:#ff7f5c}.vid:after{content:'';position:absolute;left:7px;top:3.5px;border:solid transparent;border-width:4px 0 4px 7px;border-left-color:#3a1208}#help .on{background:var(--cream)}#help .gut svg{display:none}
 #fx{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 </style>
 <p id="hint" role="status"></p><div id="slots"></div><div id="cols"></div>
@@ -54,7 +54,7 @@ dialog button.big{display:block;width:100%;min-height:50px;margin-top:10px;borde
 #shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#shelf button{border-radius:15px;background:#fff;padding:7px;box-shadow:0 3px 0 #dcbf8c;font-weight:800;font-size:14px;overflow:hidden}#shelf canvas{display:block;width:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;border-radius:8px}#shelf .on{box-shadow:0 0 0 3px var(--hot)}
 </style>
 <dialog id="dalb"><h2>Mius Album</h2><p>Hier hängen alle Mosaike, die ihr fertig gelegt habt.</p><div id="shelf"></div><button class="big soft" data-x>Zurück</button></dialog>
-<dialog id="dend"><h2>Alle Plätze belegt!</h2><p>Kein Korb kommt weiter. Nimm einen Zug zurück oder fang neu an.</p><button class="big" id="eundo">Zug zurücknehmen</button><button class="big" id="emehr">Extra-Platz für ein Video</button><button class="big soft" id="eneu">Neu starten</button></dialog>
+<dialog id="dend"><h2>Alle Plätze belegt!</h2><p>Kein Korb kommt weiter. Nimm einen Zug zurück oder fang neu an.</p><button class="big" id="eundo">Zug zurück für ein Video</button><button class="big" id="emehr">Extra-Platz für ein Video</button><button class="big soft" id="eneu">Neu starten</button></dialog>
 <dialog id="dask"><h2 id="at"></h2><p id="ap"></p><button class="big" id="aja">Kurzes Video ansehen</button><button class="big soft" id="anein">Nein, danke</button></dialog>
 <dialog id="dvid"><h2>Hier läuft später das Werbevideo</h2><p id="vsec"></p></dialog>
 <dialog id="dwin"><h2 id="wt"></h2><p>Das Bild hängt jetzt in deinem Album.</p><button class="big" id="wnext">Nächstes Bild</button><button class="big soft" id="walb">Album ansehen</button></dialog>
@@ -159,22 +159,22 @@ function start(k){
   offen={};for(const c of new Set(G))offen[c]=new Map();G.forEach((_,i)=>{if(i%W===0||i%W===W-1||i<W||i>=W*(H-1))oeffne(i)});
   let n=0;cols=B.s.map(c=>c.map(([c,m])=>({c,n:m,i:n++})));B.p.forEach(([a,b],i)=>{cols[a[0]][a[1]].pair=i;cols[b[0]][b[1]].pair=i});B.q.forEach(([a,b])=>cols[a][b].zu=true);
   say(k===0?'Tippe einen Korb an. Die Mäuse legen dann los!':k===1?'Die Mäuse legen immer vom Rand nach innen.':k===2?'Achtung, es gibt nur 4 Plätze für Körbe.':k===3?'Neu: Verbundene Körbe kommen immer zu zweit.':k===7?'Neu: Verdeckte Körbe zeigen ihre Farbe erst oben.':'');size();draw()}
-function undo(){if(!hist.length||won)return;const s=JSON.parse(hist.pop());for(const w of ['mehr','pfote'])if(used[w]&&!s.used[w])save.gut[w]=true;store();da=Uint8Array.from(s.da);cols=s.cols;rest=s.rest;max=s.max;used=s.used;over=pick=false;mice=[];plopp=[];
+function undo(){if(!hist.length||won)return;const s=JSON.parse(hist.pop());if(used.pfote&&!s.used.pfote)save.gut.pfote=true;save.gut.undo=false;store();if(used.mehr){s.used.mehr=true;s.max=max}da=Uint8Array.from(s.da);cols=s.cols;rest=s.rest;max=s.max;used=s.used;over=pick=false;mice=[];plopp=[];
   offen=Object.fromEntries(Object.entries(s.o).map(([c,l])=>[c,new Map(l.map(i=>[i,1]))]));slots=s.slots.map(o=>o?{...o,q:[],zeigt:o.n,laeuft:0,t:0,last:o.last??undefined}:null);liegt=da.map(v=>v===2?1:0);say('');dirty=true;draw()}
 function album(){
   $('shelf').innerHTML=DATA.b.map((b,i)=>`<button class="${i===save.k?'on':''}" aria-label="Bild ${i+1}"><canvas width="${b.w}" height="${b.h}"></canvas>${save.done.includes(i)?b.n:i+1+(b.w*b.h<340?' kurz':b.w*b.h>800?' groß':'')}</button>`).join('');
   [...$('shelf').children].forEach((e,i)=>{const b=DATA.b[i],g=e.firstChild.getContext('2d'),d=save.done.includes(i);[...b.g].forEach((c,j)=>{g.fillStyle=d?PAL[c]:blass(PAL[c],.7);g.fillRect(j%b.w,j/b.w|0,1,1)});e.onclick=()=>{$('dalb').close();start(i)}});$('dalb').showModal()}
-const extra=()=>{if(used.mehr||won)return;hist.push(snap());used.mehr=true;save.gut.mehr=false;store();max++;over=false;draw()};
+const extra=()=>{if(used.mehr||won)return;used.mehr=true;save.gut.mehr=false;store();max++;over=false;draw()};
 // Hilfen kosten ein Video, das man selbst antippt. save.gut merkt sich ein bezahltes, noch nicht benutztes Video.
 function video(was,dann){const d=$('dvid');let s=3;const zeig=()=>$('vsec').textContent=`Noch ${s} Sekunden …`;zeig();d.oncancel=e=>e.preventDefault();d.showModal();
   const i=setInterval(()=>{if(--s)return zeig();clearInterval(i);d.close();save.gut[was]=true;store();dann()},1000)}
-const TXT={mehr:['Extra-Platz','Du bekommst für dieses Bild einen fünften Platz.'],pfote:['Freie Wahl','Du darfst einmal einen beliebigen Korb nehmen, auch einen weiter unten.']};
+const TXT={undo:['Zug zurück','Dein letzter Zug wird zurückgenommen.'],mehr:['Extra-Platz','Du bekommst für dieses Bild einen fünften Platz.'],pfote:['Freie Wahl','Du darfst einmal einen beliebigen Korb nehmen, auch einen weiter unten.']};
 function hilfe(was,dann){if(used[was]||won)return;if(save.gut[was])return dann();[$('at').textContent,$('ap').textContent]=TXT[was];$('aja').onclick=()=>{$('dask').close();video(was,dann)};$('dask').showModal()}
 const waehle=()=>{pick=!pick;say(pick?'Tippe jetzt einen beliebigen Korb an.':'');draw()};
 $('anein').onclick=()=>$('dask').close();
-$('album').onclick=album;$('undo').onclick=undo;$('neu').onclick=()=>start(save.k);$('fast').onclick=()=>{save.fast=save.fast%3+1;store();draw()};
+$('album').onclick=album;$('undo').onclick=()=>hist.length&&hilfe('undo',undo);$('neu').onclick=()=>start(save.k);$('fast').onclick=()=>{save.fast=save.fast%3+1;store();draw()};
 $('mehr').onclick=()=>hilfe('mehr',extra);$('pfote').onclick=()=>hilfe('pfote',waehle);
-$('eundo').onclick=()=>{$('dend').close();undo()};$('emehr').onclick=()=>{$('dend').close();save.gut.mehr?extra():video('mehr',extra)};$('eneu').onclick=()=>{$('dend').close();start(save.k)};
+$('eundo').onclick=()=>{$('dend').close();save.gut.undo?undo():video('undo',undo)};$('emehr').onclick=()=>{$('dend').close();save.gut.mehr?extra():video('mehr',extra)};$('eneu').onclick=()=>{$('dend').close();start(save.k)};
 $('wnext').onclick=()=>{$('dwin').close();const n=DATA.b.findIndex((_,i)=>i>save.k&&!save.done.includes(i));start(n<0?(save.k+1)%DATA.b.length:n)};$('walb').onclick=()=>{$('dwin').close();album()};
 document.querySelector('[data-x]').onclick=()=>$('dalb').close();$('dend').oncancel=e=>e.preventDefault();$('dwin').oncancel=e=>e.preventDefault();
 addEventListener('resize',()=>{size();draw()});start(DATA.b[save.k]?save.k:0);document.fonts?.ready.then(()=>{size();draw()});requestAnimationFrame(frame);
