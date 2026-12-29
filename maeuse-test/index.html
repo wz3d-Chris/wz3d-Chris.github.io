@@ -11,7 +11,7 @@
 body{color-scheme:light;margin:0;min-height:100vh;background:var(--bg) repeating-linear-gradient(45deg,#ffffff08 0 7px,#0000 7px 14px);color:var(--cream);font:600 16px/1.3 "Baloo 2","Trebuchet MS",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--cream);outline-offset:2px}
-main{position:relative;max-width:520px;margin:auto;padding:58px 14px 20px;min-height:100vh;display:flex;flex-direction:column}
+main{position:relative;max-width:520px;margin:auto;padding:58px 14px 20px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #ad{position:fixed;inset:0 0 auto;z-index:9;height:54px;background:#0e3135;display:grid;place-items:center}
 #ad span{width:320px;max-width:96%;height:46px;display:grid;place-items:center;border-radius:10px;background:#ffffff1c;font-size:14px}
@@ -27,7 +27,7 @@ header button:disabled{opacity:.35}header #album{margin-right:auto;background:va
 @keyframes nick{50%{transform:translateY(4px) rotate(-3deg)}}.win #miu{animation:hop .45s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-13px)}}
 #wrap{position:relative;margin-top:21px}
 </style>
-<header><button id="album"></button><button id="fast" aria-label="Tempo">1×</button><button id="undo" aria-label="Zurück">↶</button><button id="neu" aria-label="Neu starten">⟳</button></header>
+<header><button id="album"></button><button id="fast" aria-label="Tempo">1×</button><button id="undo" aria-label="Zurück"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 4L4 9L9 14M4 9H14A5.5 5.5 0 0 1 14 20H9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="neu" aria-label="Neu starten"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 9A8 8 0 1 1 4 13M4 4V9.5H9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
 <div id="wrap"><i id="miu"></i><div id="stage"><canvas id="pic"></canvas></div></div>
 <style>
 #slots{display:flex;justify-content:center;gap:8px;margin-top:2px}#slots>div{width:62px;height:66px;border-radius:16px;background:#0d3338;box-shadow:inset 0 4px 0 #0008,0 2px 0 #ffffff1c;display:grid;place-items:center}
@@ -145,7 +145,7 @@ function frame(t){
         const x=r.left-m.left+r.width/2,y=r.top-m.top+20;mice.push({s,i,x,y,hx:x,hy:y,hin:true,f:FELL[(s.i+(Math.random()*2|0))%4],b:(Math.random()-.5)*26,p:Math.random()*900})}}});
   for(const a of mice){const tx=a.hin?X(a.i):a.hx,ty=a.hin?Y(a.i):a.hy,dx=tx-a.x,dy=ty-a.y,l=Math.hypot(dx,dy),v=TEMPO*(a.hin?1:1.35)*dt/1000;
     const w=Math.atan2(dy,dx)+Math.sin(l/38+a.p)*.32*Math.min(1,l/60);
-    if(l<=v+1){if(a.hin){liegt[a.i]=1;dirty=true;plopp.push({i:a.i,t});a.hin=false;a.s.laeuft--;a.w=w}else a.weg=true}else{a.x+=Math.cos(w)*v;a.y+=Math.sin(w)*v;a.w=w}
+    if(l<=v+1){if(a.hin){liegt[a.i]=1;dirty=true;plopp.push({i:a.i,t});a.hin=false;a.w=w}else{a.weg=true;a.s.laeuft--}}else{a.x+=Math.cos(w)*v;a.y+=Math.sin(w)*v;a.w=w}
     if(!a.weg)maus(a.x,a.y,a.w,S*(a.hin||l>24?1:Math.max(.3,l/24)),uhr+a.p,a.f,a.hin?G[a.i]:null)}
   mice=mice.filter(a=>!a.weg);
   slots.forEach((s,k)=>{if(s&&!s.n&&!s.q.length&&!s.laeuft&&!s.fertig){s.fertig=true;const e=$('slots').children[k].firstChild;e.className='sp done';setTimeout(()=>{if(slots[k]===s){slots[k]=null;draw()}},380/save.fast)}});
