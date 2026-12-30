@@ -49,7 +49,7 @@ header #mehr,header #pfote{background:var(--hot);box-shadow:0 3px 0 #b4452a;padd
 #cols>div{width:70px;padding:0 6px;margin:0 -6px;height:100%;overflow:hidden;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}#cols svg.tie{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .sp{position:relative;display:block;width:58px;height:60px;padding:0;margin-bottom:3px}#slots .sp{width:52px;height:54px}.sp svg{display:block;width:100%;height:100%;overflow:visible}
 #cols .sp:not(:first-child){opacity:.62;transform:scale(.9)}#cols .sp:first-child svg{filter:drop-shadow(0 4px 0 #0005)}
-.pick #cols .sp{opacity:1!important;animation:nick .7s ease-in-out infinite}
+.pick #cols>div{overflow:visible;-webkit-mask:none;mask:none}.pick #cols .sp:nth-child(2){opacity:1!important;transform:none;animation:nick .7s ease-in-out infinite}.pick #cols .sp:nth-child(n+3){visibility:hidden}.pick #cols .sp:first-child{opacity:.45}
 .sp b{position:absolute;inset:0;display:grid;place-items:center;font:800 20px/1 "Baloo 2","Trebuchet MS",sans-serif;color:#fff;-webkit-text-stroke:4px #17323a;paint-order:stroke fill;padding-top:21px}
 .shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .go{animation:go .35s ease-out}@keyframes go{0%{transform:translateY(46px) scale(.8)}70%{transform:translateY(-6px)}}
@@ -148,7 +148,8 @@ const setze=l=>{for(const o of l){cols=cols.map(c=>c.filter(q=>q!==o));slots[fre
 // Passen alle restlichen Körbe auf die freien Plätze, geht es von selbst weiter: Verlieren ist dann nicht mehr möglich.
 function selbst(){const l=cols.flat();if(!won&&l.length&&l.length<=free().length&&!document.querySelector('dialog[open]')){pick=false;setze(l);say('Den Rest schaffen die Mäuse allein!');draw()}}
 function take(it){
-  if(won)return;const p=partner(it),frei=pick;if(!frei&&!top_(it))return shake(it);
+  if(won)return;const p=partner(it),frei=pick&&cols.some(c=>c[1]===it);if(!frei&&!top_(it)){shake(it);return pick?say('Bitte einen Korb aus der 2. Reihe.'):0} // Freie Wahl gilt für Reihe zwei, Reihe eins geht weiter ganz normal
+  
   if(!frei&&p&&!top_(p)){shake(it);const n=cols.find(c=>c.includes(p)).indexOf(p);return say(`Folge der Schnur: ${n===1?'Erst muss noch 1 Korb':`Erst müssen noch ${n} Körbe`} weg.`)}
   if(need(it)>free().length){shake(it);return say(need(it)>1?'Diese beiden brauchen zwei freie Plätze.':'Gerade ist kein Platz frei.')}
   hist.push(snap());if(frei){pick=false;used.pfote=true;save.gut.pfote=false;store()}
@@ -186,7 +187,7 @@ function draw(){
   $('cols').innerHTML=cols.map(c=>`<div>${c.slice(0,4).map(o=>`<button class="sp" data-i="${o.i}" aria-label="${zu(o)?'Verdeckter Korb':'Korb '+NAME[o.c]+' '+o.n}">${korb(o.c,zu(o),o.i)}<b>${zu(o)?'?':o.n}</b></button>`).join('')}</div>`).join('');
   seile();
   document.querySelectorAll('#cols [data-i]').forEach(e=>e.onclick=()=>take(cols.flat().find(o=>o.i==e.dataset.i)));
-  $('undo').disabled=!hist.length||won;const leer=!cols.some(c=>c.length);$('mehr').disabled=!!used.mehr||won||leer;$('pfote').disabled=!!used.pfote||won||leer;$('pfote').className=(pick?'on ':'')+(save.gut.pfote?'gut':'');$('mehr').className=save.gut.mehr?'gut':'';$('mehr').hidden=max>PLATZ;document.body.classList.toggle('pick',!!pick);
+  $('undo').disabled=!hist.length||won;const leer=!cols.some(c=>c.length);$('mehr').disabled=!!used.mehr||won||leer;$('pfote').disabled=!!used.pfote||won||!cols.some(c=>c.length>1);$('pfote').className=(pick?'on ':'')+(save.gut.pfote?'gut':'');$('mehr').className=save.gut.mehr?'gut':'';$('mehr').hidden=max>PLATZ;document.body.classList.toggle('pick',!!pick);
   $('album').innerHTML=`<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="#17323a"><rect x="1" y="1" width="8" height="8" rx="2"/><rect x="11" y="1" width="8" height="8" rx="2"/><rect x="1" y="11" width="8" height="8" rx="2"/><rect x="11" y="11" width="8" height="8" rx="2"/></svg>${save.k+1}`;$('album').style.cssText=save.k>98?'font-size:12px;padding:0 6px;gap:3px':'';$('album').setAttribute('aria-label','Album, Bild '+(save.k+1));$('fast').textContent=save.fast+'×'}
 // Steinchen: 0 = blasse Vorlage, 1 = als Nächstes legbar, 2 = liegt
 function stein(c,art){const k=document.createElement('canvas'),z=k.width=k.height=Math.round(cell*dpr),g=k.getContext('2d'),h=PAL[c],R=(x,y,w,q,r,f)=>{g.beginPath();g.roundRect(x,y,w,q,r);g.fillStyle=f;g.fill()};
@@ -253,9 +254,9 @@ const extra=()=>{if(used.mehr||won)return;used.mehr=true;save.gut.mehr=false;sto
 // Hilfen kosten ein Video, das man selbst antippt. save.gut merkt sich ein bezahltes, noch nicht benutztes Video.
 function video(was,dann){const d=$('dvid');let s=3;const zeig=()=>$('vsec').textContent=`Noch ${s} Sekunden …`;zeig();d.oncancel=e=>e.preventDefault();d.showModal();
   const i=setInterval(()=>{if(--s)return zeig();clearInterval(i);d.close();save.gut[was]=true;store();dann()},1000)}
-const TXT={undo:['Zug zurück','Dein letzter Zug wird zurückgenommen.'],mehr:['Extra-Platz','Du bekommst für dieses Bild einen fünften Platz.'],pfote:['Freie Wahl','Du darfst einmal einen beliebigen Korb nehmen, auch einen weiter unten.']};
+const TXT={undo:['Zug zurück','Dein letzter Zug wird zurückgenommen.'],mehr:['Extra-Platz','Du bekommst für dieses Bild einen fünften Platz.'],pfote:['Freie Wahl','Du darfst einmal einen beliebigen Korb aus der zweiten Reihe nehmen.']};
 function hilfe(was,dann){if(used[was]||won)return;if(save.gut[was])return dann();[$('at').textContent,$('ap').textContent]=TXT[was];$('aja').onclick=()=>{$('dask').close();video(was,dann)};$('dask').showModal()}
-const waehle=()=>{pick=!pick;say(pick?'Tippe jetzt einen beliebigen Korb an.':'');draw()};
+const waehle=()=>{pick=!pick;say(pick?'Wähle einen Korb aus der 2. Reihe.':'');draw()};
 $('slots').onclick=e=>{const d=e.target.closest('#slots>div'),s=d&&slots[[...$('slots').children].indexOf(d)];if(s&&!won){zeig={c:s.c,t:performance.now()};say(offen[s.c].size||!s.n?'Diese Felder fehlen noch.':'Diese Felder sind noch nicht frei.')}};
 $('anein').onclick=()=>$('dask').close();
 $('album').onclick=album;$('kl').onclick=()=>album(seite-1);$('kr').onclick=()=>album(seite+1);$('undo').onclick=()=>hist.length&&hilfe('undo',undo);$('neu').onclick=()=>start(save.k);$('fast').onclick=()=>{save.fast=save.fast===1?2:1;store();draw()};
