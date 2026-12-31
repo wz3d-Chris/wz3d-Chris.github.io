@@ -195,7 +195,7 @@ const mix=(h,t,a)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-
 const blass=(h,a)=>'#'+[1,3,5].map((i,k)=>Math.round(parseInt(h.slice(i,i+2),16)*(1-a)+[250,240,222][k]*a).toString(16).padStart(2,'0')).join('');
 const KEY=DATA.key||'mosaikmaeuse';let save={k:0,done:[],fast:1,gut:{}};try{save={...save,...JSON.parse(localStorage.getItem(KEY))}}catch{}if(save.fast>2)save.fast=2;erl=new Set(typeof save.done==='number'?Array.from({length:save.done},(_,i)=>i):save.done);
 // ---------- Töne ---------- alles wird im Gerät erzeugt, keine Dateien. Andere Musik läuft weiter (ambient), der Stummschalter am iPhone gilt.
-const Ton=(()=>{let ac=null,fest=null,aus=null,letzt=0,art='holz',sieg='alt';const LEITER=[0,2,4,7,9];
+const Ton=(()=>{let ac=null,fest=null,aus=null,letzt=0,art='holz',sieg='wirbel';const LEITER=[0,2,4,7,9];
   const an=()=>{if(ac){if(ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{});return ac}
     try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
     const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A();aus=ac.createGain();aus.gain.value=.5;const k=ac.createDynamicsCompressor();aus.connect(k).connect(ac.destination);return ac};
